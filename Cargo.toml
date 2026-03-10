@@ -1,0 +1,17 @@
+[package]
+name = "dioxus-suspense-bugreport"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dioxus = { version = "0.7.3", features = ["launch", "fullstack", "router" ] }
+tracing = "0.1.40"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "sync"], optional = true }
+futures = { version = "0.3", optional = true }
+tokio-stream = { version = "0.1.17", optional = true }
+serde = "1"
+
+[features]
+server = ["dioxus/server", "dep:futures", "dep:tokio", "dep:tokio-stream"]
+desktop = ["dioxus/desktop"]
+
